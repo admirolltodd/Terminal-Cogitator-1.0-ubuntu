@@ -1,0 +1,41 @@
+[meta]
+name = "Cogitator"
+description = "WH40K Adeptus Mechanicus aesthetic. Venerate the algorithm."
+author = "Adeptus Cogitator Fabricae"
+version = "1.0.0"
+
+[colors]
+background        = "#0a0a0f"
+surface           = "#0f0f1a"
+surface_alt       = "#141428"
+primary           = "#c8a800"
+secondary         = "#8b1a1a"
+accent            = "#00b4b4"
+foreground        = "#c8c8a0"
+foreground_muted  = "#6b6b50"
+success           = "#4a9c4a"
+warning           = "#c8a800"
+error             = "#cc2200"
+
+[block]
+border_style      = "heavy"
+header_bg         = "#141428"
+header_fg         = "#c8a800"
+output_bg         = "#0a0a0f"
+exit_ok_color     = "#4a9c4a"
+exit_fail_color   = "#cc2200"
+copy_button_fg    = "#c8a800"
+
+[personality]
+prompt_suffix     = "⚙"
+boot_text_color   = "#8b1a1a"
+cogitator_speech_color = "#00b4b4"
+ai_response_fg    = "#c8a800"
+
+[syntax]
+keyword           = "#c8a800"
+string            = "#8bc88b"
+comment           = "#6b6b50"
+number            = "#a8c8e8"
+function          = "#00b4b4"
+operator          = "#c8c8a0"

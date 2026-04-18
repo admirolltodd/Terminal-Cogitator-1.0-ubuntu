@@ -1,0 +1,314 @@
+/* Terminal Cogitator — Global Stylesheet
+   Praise the Omnissiah. Initializing visual cortex... */
+
+$background:      #0a0a0f;
+$surface:         #0f0f1a;
+$surface_alt:     #141428;
+$primary:         #c8a800;
+$secondary:       #8b1a1a;
+$accent:          #00b4b4;
+$foreground:      #c8c8a0;
+$foreground_muted:#6b6b50;
+$success:         #4a9c4a;
+$warning:         #c8a800;
+$error:           #cc2200;
+
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+/* ── Boot Banner ────────────────────────────────────────── */
+#boot-banner {
+    width: 100%;
+    color: $primary;
+    text-style: bold;
+    padding: 0 1;
+}
+
+/* ── Workspace / Pane layout ────────────────────────────── */
+WorkspaceManager {
+    width: 100%;
+    height: 100%;
+}
+
+TerminalPane {
+    width: 1fr;
+    height: 1fr;
+    border: solid $surface_alt;
+    background: $background;
+}
+
+TerminalPane:focus {
+    border: solid $accent;
+}
+
+/* ── Command Block ──────────────────────────────────────── */
+CommandBlock {
+    width: 100%;
+    margin: 0 0 1 0;
+    border: solid $surface_alt;
+    background: $background;
+}
+
+CommandBlock > .block-header {
+    background: $surface_alt;
+    color: $primary;
+    height: 1;
+    padding: 0 1;
+}
+
+CommandBlock > .block-output {
+    background: $background;
+    color: $foreground;
+    padding: 0 1;
+    max-height: 40;
+}
+
+CommandBlock.error > .block-header {
+    background: $secondary;
+    color: $foreground;
+}
+
+CommandBlock.success > .block-header {
+    color: $success;
+}
+
+.exit-badge {
+    color: $foreground_muted;
+    text-style: dim;
+}
+
+.exit-badge.fail {
+    color: $error;
+    text-style: bold;
+}
+
+.duration-badge {
+    color: $foreground_muted;
+    text-style: dim;
+}
+
+.block-btn {
+    background: transparent;
+    color: $foreground_muted;
+    min-width: 5;
+    border: none;
+    height: 1;
+}
+
+.block-btn:hover {
+    background: $surface_alt;
+    color: $primary;
+}
+
+/* ── Personality Utterances ─────────────────────────────── */
+.cogitator-utterance {
+    color: $accent;
+    text-style: italic;
+    padding: 0 2;
+    margin: 0 0 1 0;
+}
+
+.cogitator-utterance.error {
+    color: $error;
+}
+
+.cogitator-utterance.success {
+    color: $success;
+}
+
+/* ── Oracle Panel (*Cogitator* responses) ───────────────── */
+CogitatorOracle {
+    width: 100%;
+    border: double $primary;
+    background: $surface;
+    padding: 0 1;
+    margin: 0 0 1 0;
+    max-height: 20;
+}
+
+.oracle-header {
+    color: $primary;
+    text-style: bold;
+    background: $surface_alt;
+    padding: 0 1;
+}
+
+.oracle-body {
+    color: $foreground;
+    padding: 1;
+}
+
+.oracle-seal {
+    color: $primary;
+    text-style: bold dim;
+    text-align: right;
+    padding: 0 1;
+}
+
+/* ── NL Overlay (Ctrl+G) ────────────────────────────────── */
+NLOverlay {
+    width: 70%;
+    height: auto;
+    max-height: 20;
+    border: double $primary;
+    background: $surface;
+    padding: 1 2;
+    align: center middle;
+}
+
+NLOverlay > Label {
+    color: $primary;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+NLOverlay > Input {
+    background: $surface_alt;
+    color: $foreground;
+    border: solid $accent;
+    margin-bottom: 1;
+}
+
+NLOverlay > Input:focus {
+    border: solid $primary;
+}
+
+.nl-result {
+    background: $surface_alt;
+    color: $success;
+    border: solid $surface_alt;
+    padding: 0 1;
+    margin-bottom: 1;
+}
+
+.nl-explanation {
+    color: $foreground_muted;
+    text-style: italic;
+    margin-bottom: 1;
+}
+
+.nl-flavor {
+    color: $accent;
+    text-style: italic dim;
+    margin-bottom: 1;
+}
+
+/* ── Error Explain Button ───────────────────────────────── */
+ErrorExplainButton {
+    dock: right;
+    width: 18;
+    height: 1;
+    background: $secondary;
+    color: $foreground;
+    border: none;
+    text-style: bold;
+}
+
+ErrorExplainButton:hover {
+    background: $error;
+}
+
+/* ── Autocomplete Dropdown ──────────────────────────────── */
+AutocompleteDropdown {
+    width: 60;
+    max-height: 10;
+    background: $surface;
+    border: solid $accent;
+    layer: overlay;
+}
+
+.autocomplete-item {
+    color: $foreground;
+    padding: 0 1;
+}
+
+.autocomplete-item.selected {
+    background: $surface_alt;
+    color: $primary;
+}
+
+.autocomplete-desc {
+    color: $foreground_muted;
+    text-style: italic;
+}
+
+/* ── Snapshot Scrubber ──────────────────────────────────── */
+SnapshotScrubber {
+    width: 80%;
+    height: 60%;
+    border: double $accent;
+    background: $surface;
+    padding: 1;
+    align: center middle;
+}
+
+.snapshot-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+.snapshot-item {
+    color: $foreground;
+    padding: 0 1;
+    border-bottom: solid $surface_alt;
+}
+
+.snapshot-item:hover, .snapshot-item.selected {
+    background: $surface_alt;
+    color: $primary;
+}
+
+/* ── Status Bar ─────────────────────────────────────────── */
+#status-bar {
+    dock: bottom;
+    height: 1;
+    background: $surface_alt;
+    color: $foreground_muted;
+    padding: 0 1;
+}
+
+.status-segment {
+    color: $foreground_muted;
+}
+
+.status-segment.active {
+    color: $primary;
+}
+
+/* ── Tabs ───────────────────────────────────────────────── */
+TabbedContent > ContentSwitcher {
+    height: 1fr;
+}
+
+Tab {
+    background: $surface_alt;
+    color: $foreground_muted;
+}
+
+Tab.-active {
+    background: $primary;
+    color: $background;
+    text-style: bold;
+}
+
+/* ── Spinner / Loading ──────────────────────────────────── */
+.loading-indicator {
+    color: $accent;
+    text-style: bold;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+ScrollBar {
+    background: $surface;
+}
+
+ScrollBar > .scrollbar--bar {
+    color: $surface_alt;
+}
+
+ScrollBar > .scrollbar--bar:hover {
+    color: $primary;
+}

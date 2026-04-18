@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "terminal-cogitator"
+version = "1.0.0"
+description = "WH40K Adeptus Mechanicus terminal emulator. Glory to the Omnissiah."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["terminal", "emulator", "warhammer", "tui", "textual", "wh40k"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Terminals :: Terminal Emulators/X Terminals",
+]
+
+dependencies = [
+    "textual>=0.80.0",
+    "ptyprocess>=0.7.0",
+    "pyte>=0.8.0",
+    "google-generativeai>=0.8.0",
+    "keyring>=25.0.0",
+    "rich>=13.0.0",
+    "cryptography>=42.0.0",
+    "pyperclip>=1.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+cogitator = "cogitator.__main__:main"
+
+[project.entry-points."cogitator.plugins"]
+git-semantic = "cogitator.plugins.builtin.git_semantic:GitSemanticPlugin"
+path-opener  = "cogitator.plugins.builtin.path_opener:PathOpenerPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cogitator"]
+include = [
+    "cogitator/**/*.py",
+    "cogitator/**/*.toml",
+    "cogitator/**/*.tcss",
+    "cogitator.tcss",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

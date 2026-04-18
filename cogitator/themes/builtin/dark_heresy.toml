@@ -1,0 +1,41 @@
+[meta]
+name = "Dark Heresy"
+description = "The forbidden palette. Dark and dangerous, like the Warp."
+author = "Adeptus Cogitator Fabricae"
+version = "1.0.0"
+
+[colors]
+background        = "#050508"
+surface           = "#0a0a10"
+surface_alt       = "#0f0f1a"
+primary           = "#9b2335"
+secondary         = "#5a0d1a"
+accent            = "#8b00ff"
+foreground        = "#d0c8c0"
+foreground_muted  = "#5a5048"
+success           = "#2a7a2a"
+warning           = "#9b2335"
+error             = "#ff0000"
+
+[block]
+border_style      = "double"
+header_bg         = "#0f0f1a"
+header_fg         = "#9b2335"
+output_bg         = "#050508"
+exit_ok_color     = "#2a7a2a"
+exit_fail_color   = "#ff0000"
+copy_button_fg    = "#9b2335"
+
+[personality]
+prompt_suffix     = "✦"
+boot_text_color   = "#9b2335"
+cogitator_speech_color = "#8b00ff"
+ai_response_fg    = "#9b2335"
+
+[syntax]
+keyword           = "#9b2335"
+string            = "#5a8b5a"
+comment           = "#5a5048"
+number            = "#7080a0"
+function          = "#8b00ff"
+operator          = "#d0c8c0"
